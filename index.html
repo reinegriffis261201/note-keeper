@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note Keeper</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="card">
+  <h1>📝 Note Keeper</h1>
+  <p class="sub">Write, pin, tag and search quick notes — saved only in your browser.</p>
+
+  <form id="noteForm" class="editor">
+    <input id="titleInput" type="text" maxlength="120" placeholder="Note title" autocomplete="off">
+    <textarea id="bodyInput" rows="4" placeholder="Write your note…"></textarea>
+    <div class="row">
+      <input id="tagsInput" type="text" placeholder="Tags, comma separated (work, ideas)" autocomplete="off">
+      <select id="colorSelect" aria-label="Note color">
+        <option value="yellow" selected>Yellow</option>
+        <option value="green">Green</option>
+        <option value="blue">Blue</option>
+        <option value="pink">Pink</option>
+        <option value="purple">Purple</option>
+      </select>
+      <button id="saveBtn" type="submit">Add note</button>
+      <button id="cancelEditBtn" type="button" class="ghost" hidden>Cancel edit</button>
+    </div>
+  </form>
+
+  <div class="toolbar">
+    <input id="searchInput" type="search" placeholder="Search title, text or tag…" autocomplete="off">
+    <select id="sortSelect" aria-label="Sort notes">
+      <option value="updated" selected>Recently updated</option>
+      <option value="created">Newest first</option>
+      <option value="title">Title A–Z</option>
+    </select>
+  </div>
+
+  <p id="statsText" class="meta"></p>
+  <div id="noteGrid" class="grid"></div>
+  <p id="emptyText" class="empty"></p>
+
+  <div class="toolbar">
+    <button id="sampleBtn" type="button" class="ghost">Sample notes</button>
+    <button id="exportBtn" type="button" class="ghost">Export .json</button>
+    <button id="copyBtn" type="button" class="ghost">Copy all notes</button>
+  </div>
+  <p id="copyText" class="meta"></p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
